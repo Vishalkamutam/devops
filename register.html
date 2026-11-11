@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+
+    <h2>Student Management System</h2>
+
+    <h3>Student Registration</h3>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="text" id="roll" placeholder="Roll Number">
+
+    <button onclick="register()">Register</button>
+
+    <h3>Search Student</h3>
+
+    <input type="text" id="search" placeholder="Enter Roll Number">
+    <button onclick="searchStudent()">Search</button>
+
+    <p id="result"></p>
+
+    <script>
+        let students = [];
+
+        function register() {
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+
+            if (name == "" || roll == "") {
+                alert("Enter all details");
+                return;
+            }
+
+            students.push({name: name, roll: roll});
+
+            alert("Student Registered Successfully");
+
+            document.getElementById("name").value = "";
+            document.getElementById("roll").value = "";
+        }
+
+        function searchStudent() {
+            let roll = document.getElementById("search").value;
+
+            let student = students.find(s => s.roll == roll);
+
+            if (student) {
+                document.getElementById("result").innerHTML =
+                    "Name: " + student.name +
+                    "<br>Roll Number: " + student.roll;
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Student Not Found";
+            }
+        }
+    </script>
+
+</body>
+</html>
